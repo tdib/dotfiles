@@ -1035,7 +1035,7 @@ require("lazy").setup({
         local function opts(desc)
           return { desc = "nvim-tree: " .. desc, buffer = bufnr, noremap = true, silent = true, nowait = true }
         end
-        api.config.mappings.default_on_attach(bufnr)
+        api.map.on_attach.default(bufnr)
         vim.keymap.set("n", "<C-k>", api.tree.change_root_to_parent, opts("Navigate to parent dir"))
         vim.keymap.set("n", "<C-j>", api.tree.change_root_to_node, opts("Navigate to child dir"))
         vim.keymap.set("n", "P", function()
@@ -1046,7 +1046,9 @@ require("lazy").setup({
 
       require("nvim-tree").setup({
         on_attach = on_attach,
-        git = { ignore = false },
+        filters = { git_ignored = false },
+        git = { timeout = 2000 },
+        experimental = { git_async_load = true },
       })
 
       -- Global mappings outside of on_attach:
