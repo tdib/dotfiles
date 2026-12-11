@@ -12,6 +12,7 @@ font-family = JetBrains Mono
 font-style = Medium
 font-style-bold = ExtraBold
 font-size = 21
+font-feature = -calt, -liga, -dlig
 
 # ANSI Normal Colors
 # Black
